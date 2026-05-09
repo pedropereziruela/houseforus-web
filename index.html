@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>House for Us — Independent Publishing Project</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Infant:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Lato:ital,wght@0,300;0,400;0,700;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold: #B8963E;
+    --gold-light: #D4B472;
+    --gold-pale: #F2E8D0;
+    --ink: #1A1A18;
+    --ink-mid: #4A4A46;
+    --ink-light: #7A7A74;
+    --ink-faint: #AEAEA8;
+    --cream: #F8F6F1;
+    --white: #FFFFFF;
+    --border: #E4E0D6;
+    --border-dark: #2C2C28;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Lato', sans-serif;
+    font-weight: 300;
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.7;
+    font-size: 16px;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(248, 246, 241, 0.97);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 4rem;
+    height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nav-logo img {
+    height: 64px;
+    width: auto;
+    display: block;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 3rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'Lato', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 400;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-light);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+
+  /* HERO */
+  #home {
+    padding: 11rem 4rem 8rem;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    background: var(--cream);
+  }
+
+  .hero-inner { max-width: 1000px; margin: 0 auto; width: 100%; }
+
+  .hero-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-eyebrow-line {
+    width: 32px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .hero-eyebrow-text {
+    font-family: 'Lato', sans-serif;
+    font-size: 0.68rem;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Infant', serif;
+    font-size: clamp(3rem, 6vw, 5.2rem);
+    font-weight: 300;
+    line-height: 1.0;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-body {
+    max-width: 500px;
+    font-size: 1rem;
+    font-weight: 300;
+    color: var(--ink-mid);
+    line-height: 1.85;
+    margin-bottom: 3rem;
+  }
+
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.7rem;
+    font-weight: 400;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px solid var(--gold);
+    padding-bottom: 0.25rem;
+    transition: color 0.2s;
+  }
+
+  .hero-cta:hover { color: var(--gold); }
+
+  /* ABOUT */
+  #about {
+    background: var(--white);
+    padding: 8rem 4rem;
+  }
+
+  .container { max-width: 1000px; margin: 0 auto; }
+
+  .section-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 4rem;
+  }
+
+  .section-eyebrow-line {
+    width: 24px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .section-eyebrow-text {
+    font-size: 0.68rem;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: start;
+  }
+
+  .about-title {
+    font-family: 'Cormorant Infant', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 300;
+    line-height: 1.15;
+    color: var(--ink);
+    margin-bottom: 2rem;
+  }
+
+  .about-body {
+    font-size: 0.95rem;
+    font-weight: 300;
+    color: var(--ink-mid);
+    line-height: 1.9;
+  }
+
+  .about-body p + p { margin-top: 1.25rem; }
+
+  .pillars {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .pillar {
+    padding: 1.75rem 0;
+    border-bottom: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  .pillar:first-child { border-top: 1px solid var(--border); }
+
+  .pillar-number {
+    font-family: 'Cormorant Infant', serif;
+    font-size: 0.75rem;
+    font-weight: 300;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+    padding-top: 0.1rem;
+  }
+
+  .pillar-text {
+    font-size: 0.88rem;
+    font-weight: 300;
+    color: var(--ink-mid);
+    line-height: 1.7;
+  }
+
+  .pillar-label {
+    font-weight: 400;
+    color: var(--ink);
+    display: block;
+    margin-bottom: 0.25rem;
+    font-size: 0.88rem;
+  }
+
+  /* BOOKS */
+  #books {
+    background: var(--cream);
+    padding: 8rem 4rem;
+  }
+
+  .books-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 2.5rem;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 0;
+  }
+
+  .books-count {
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+
+  .book-card {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 4rem;
+    align-items: start;
+    padding: 4rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .book-cover {
+    width: 180px;
+    aspect-ratio: 2/3;
+    background: var(--ink);
+    overflow: hidden;
+    box-shadow: 8px 8px 24px rgba(0,0,0,0.15);
+  }
+
+  .book-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .book-cover-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cormorant Infant', serif;
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.3);
+    text-align: center;
+    padding: 1rem;
+    letter-spacing: 0.08em;
+  }
+
+  .book-meta { padding-top: 0.25rem; }
+
+  .book-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .book-tag-line {
+    width: 20px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .book-tag-text {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .book-title {
+    font-family: 'Cormorant Infant', serif;
+    font-size: 2.4rem;
+    font-weight: 300;
+    line-height: 1.05;
+    color: var(--ink);
+    margin-bottom: 0.4rem;
+  }
+
+  .book-subtitle {
+    font-family: 'Cormorant Infant', serif;
+    font-style: italic;
+    font-size: 1.1rem;
+    font-weight: 300;
+    color: var(--ink-light);
+    margin-bottom: 2rem;
+  }
+
+  .book-desc {
+    font-size: 0.9rem;
+    font-weight: 300;
+    color: var(--ink-mid);
+    line-height: 1.9;
+    max-width: 500px;
+    margin-bottom: 1rem;
+  }
+
+  .book-desc-quote {
+    font-family: 'Cormorant Infant', serif;
+    font-style: italic;
+    font-size: 1.05rem;
+    font-weight: 300;
+    color: var(--ink);
+    line-height: 1.6;
+    max-width: 480px;
+    margin-bottom: 2rem;
+    padding-left: 1rem;
+    border-left: 2px solid var(--gold);
+  }
+
+  .book-formats {
+    display: flex;
+    gap: 0.75rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .format-tag {
+    font-size: 0.62rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink-light);
+    border: 1px solid var(--border);
+    padding: 0.3rem 0.75rem;
+  }
+
+  .buy-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-family: 'Lato', sans-serif;
+    font-size: 0.68rem;
+    font-weight: 400;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--white);
+    background: var(--ink);
+    padding: 0.85rem 2rem;
+    text-decoration: none;
+    border: 1px solid var(--ink);
+    transition: background 0.2s, color 0.2s;
+  }
+
+  .buy-btn:hover {
+    background: var(--gold);
+    border-color: var(--gold);
+  }
+
+  .forthcoming-row {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .forthcoming-badge {
+    font-size: 0.6rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    border: 1px solid var(--border);
+    padding: 0.3rem 0.7rem;
+    white-space: nowrap;
+  }
+
+  .forthcoming-title {
+    font-family: 'Cormorant Infant', serif;
+    font-size: 1.05rem;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--ink-faint);
+  }
+
+  /* AUTHOR */
+  #author {
+    background: var(--white);
+    padding: 8rem 4rem;
+  }
+
+  .author-grid {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 6rem;
+    align-items: start;
+  }
+
+  .author-photo-wrap {
+    position: relative;
+  }
+
+  .author-photo {
+    width: 260px;
+    aspect-ratio: 3/4;
+    overflow: hidden;
+    background: var(--border);
+  }
+
+  .author-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(15%);
+  }
+
+  .author-photo-accent {
+    position: absolute;
+    bottom: -12px;
+    right: -12px;
+    width: 60px;
+    height: 60px;
+    background: var(--gold-pale);
+    z-index: -1;
+  }
+
+  .author-name {
+    font-family: 'Cormorant Infant', serif;
+    font-size: 2.8rem;
+    font-weight: 300;
+    color: var(--ink);
+    line-height: 1.0;
+    margin-bottom: 0.5rem;
+  }
+
+  .author-role {
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 2.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .author-role::before {
+    content: '';
+    display: block;
+    width: 20px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .author-bio {
+    font-size: 0.95rem;
+    font-weight: 300;
+    color: var(--ink-mid);
+    line-height: 1.9;
+  }
+
+  .author-bio p + p { margin-top: 1.25rem; }
+
+  /* CONTACT */
+  #contact {
+    background: var(--ink);
+    padding: 8rem 4rem;
+  }
+
+  #contact .section-eyebrow-line { background: var(--gold); }
+  #contact .section-eyebrow-text { color: var(--gold-light); }
+
+  .contact-title {
+    font-family: 'Cormorant Infant', serif;
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    font-weight: 300;
+    color: var(--white);
+    line-height: 1.05;
+    margin-bottom: 1.5rem;
+  }
+
+  .contact-title em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+
+  .contact-body {
+    font-size: 0.95rem;
+    font-weight: 300;
+    color: var(--ink-faint);
+    max-width: 440px;
+    line-height: 1.85;
+    margin-bottom: 3rem;
+  }
+
+  .contact-link {
+    font-family: 'Cormorant Infant', serif;
+    font-size: 1.6rem;
+    font-weight: 300;
+    color: var(--white);
+    text-decoration: none;
+    border-bottom: 1px solid var(--gold);
+    padding-bottom: 0.2rem;
+    letter-spacing: 0.02em;
+    transition: color 0.2s;
+  }
+
+  .contact-link:hover { color: var(--gold-light); }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink);
+    border-top: 1px solid var(--border-dark);
+    padding: 2rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-logo img {
+    height: 64px;
+    width: auto;
+    opacity: 0.85;
+  }
+
+  .footer-copy {
+    font-size: 0.7rem;
+    letter-spacing: 0.05em;
+    color: var(--ink-faint);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 0 1.5rem; }
+    #home, #about, #books, #author, #contact { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .about-grid, .author-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .book-card { grid-template-columns: 1fr; gap: 2.5rem; }
+    .book-cover { width: 150px; }
+    .author-photo { width: 200px; }
+    .nav-links { gap: 1.5rem; }
+    footer { padding: 1.5rem; flex-direction: column; gap: 1rem; text-align: center; }
+    .pillar { grid-template-columns: 1fr; gap: 0.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#home" class="nav-logo">
+    <img src="logo-light.png" alt="House for Us">
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#books">Books</a></li>
+    <li><a href="#author">Author</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">
+      <span class="hero-eyebrow-line"></span>
+      <span class="hero-eyebrow-text">Independent Publishing Project</span>
+    </div>
+    <h1 class="hero-title">
+      Stories shaped<br>
+      by <em>history,</em><br>
+      memory &amp; place.
+    </h1>
+    <p class="hero-body">House for Us is an independent publishing project focused on historical fiction, crime and narratives shaped by real European tensions. Based in Madrid and developed across languages.</p>
+    <a href="#books" class="hero-cta">Discover our books &rarr;</a>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="section-eyebrow">
+      <span class="section-eyebrow-line"></span>
+      <span class="section-eyebrow-text">About House for Us</span>
+    </div>
+    <div class="about-grid">
+      <div>
+        <h2 class="about-title">An independent publishing &amp; storytelling project</h2>
+        <div class="about-body">
+          <p>House for Us was born from a simple idea: some of the most compelling stories emerge where personal lives collide with political decisions, hidden loyalties and unresolved memories.</p>
+          <p>Rather than following a single genre, House for Us is interested in atmosphere-driven fiction with a strong sense of place — stories that move between countries, languages and moments of European history that still echo today.</p>
+          <p>The project currently focuses on multilingual editions of its own titles, developed through close collaboration with native literary editors and translators. Over time, House for Us also aims to become a space for other international voices whose stories deserve to travel across borders.</p>
+        </div>
+      </div>
+      <div class="pillars">
+        <div class="pillar">
+          <span class="pillar-number">Historical fiction</span>
+          <div class="pillar-text">Stories rooted in real events, real tensions and real places — told through human lives.</div>
+        </div>
+        <div class="pillar">
+          <span class="pillar-number">Moral complexity</span>
+          <div class="pillar-text">Characters who know more than they reveal. Decisions with no clean answers.</div>
+        </div>
+        <div class="pillar">
+          <span class="pillar-number">International reach</span>
+          <div class="pillar-text">Each title published in multiple languages, with careful attention to translation and editing.</div>
+        </div>
+        <div class="pillar">
+          <span class="pillar-number">European memory</span>
+          <div class="pillar-text">Episodes of European history that are often overlooked — and still unresolved.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKS -->
+<section id="books">
+  <div class="container">
+    <div class="books-header">
+      <div class="section-eyebrow" style="margin-bottom:0">
+        <span class="section-eyebrow-line"></span>
+        <span class="section-eyebrow-text">Books</span>
+      </div>
+      <span class="books-count">Current publications</span>
+    </div>
+
+    <div class="book-card">
+      <div class="book-cover">
+        <img src="book-cover.jpg" alt="Das unsichtbare Abkommen" onerror="this.parentElement.innerHTML='<div class=\'book-cover-placeholder\'>Das unsichtbare<br>Abkommen</div>'">
+      </div>
+      <div class="book-meta">
+        <div class="book-tag">
+          <span class="book-tag-line"></span>
+          <span class="book-tag-text">German edition &mdash; 2026</span>
+        </div>
+        <h3 class="book-title">Das unsichtbare Abkommen</h3>
+        <p class="book-subtitle">Stille zwischen den Kriegen</p>
+        <p class="book-desc">Madrid, 1939. A prominent doctor is found dead on the banks of the Manzanares. The case is closed in 48 hours. One suspect. One weapon. One motive. Everything fits — perhaps too well.</p>
+        <p class="book-desc">Madrid, 1975. Memories that suddenly sound different. Until something shifts everything. And the truth becomes another truth entirely.</p>
+        <blockquote class="book-desc-quote">A historical noir novel about guilt, loyalty and secrets that survive decades — with twists that reframe everything.</blockquote>
+        <div class="book-formats">
+          <span class="format-tag">Kindle</span>
+          <span class="format-tag">Paperback</span>
+        </div>
+        <a href="https://www.amazon.de/dp/B0GY21GQYX" target="_blank" class="buy-btn">Buy on Amazon.de &rarr;</a>
+      </div>
+    </div>
+
+    <div class="forthcoming-row">
+      <span class="forthcoming-badge">Forthcoming</span>
+      <span class="forthcoming-title">L'Accord invisible — French edition</span>
+    </div>
+    <div class="forthcoming-row">
+      <span class="forthcoming-badge">Forthcoming</span>
+      <span class="forthcoming-title">L'Accordo Invisibile — Italian edition</span>
+    </div>
+  </div>
+</section>
+
+<!-- AUTHOR -->
+<section id="author">
+  <div class="container">
+    <div class="section-eyebrow">
+      <span class="section-eyebrow-line"></span>
+      <span class="section-eyebrow-text">Author</span>
+    </div>
+    <div class="author-grid">
+      <div class="author-photo-wrap">
+        <div class="author-photo">
+          <img src="author.jpg" alt="Pedro Pérez-Iruela" onerror="this.style.display='none'">
+        </div>
+        <div class="author-photo-accent"></div>
+      </div>
+      <div>
+        <h2 class="author-name">Pedro Pérez-Iruela</h2>
+        <p class="author-role">Author &amp; Founder</p>
+        <div class="author-bio">
+          <p>As a reader, Pedro has always been drawn to crime fiction and true crime — stories where nothing is quite what it seems, and where the truth, when it finally arrives, reframes everything you thought you knew.</p>
+          <p>As a writer, he wanted to explore a period of Spanish history that rarely gets the attention it deserves: the months between the end of the Civil War and the beginning of World War II. Spain was exhausted, broken, and caught between two worlds — making decisions in the shadows that nobody wanted to talk about afterwards.</p>
+          <p>After three decades in management consulting, he found in writing the necessary counterpoint to the rationality of his professional life. He lives in Madrid.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="section-eyebrow">
+      <span class="section-eyebrow-line"></span>
+      <span class="section-eyebrow-text">Contact</span>
+    </div>
+    <h2 class="contact-title">Get in <em>touch</em></h2>
+    <p class="contact-body">For rights enquiries, collaboration proposals or press requests, please write to us directly.</p>
+    <a href="mailto:info@houseforus.es" class="contact-link">info@houseforus.es</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">
+    <img src="logo-dark.png" alt="House for Us">
+  </div>
+  <span class="footer-copy">&copy; 2026 House for Us. All rights reserved.</span>
+</footer>
+
+</body>
+</html>
