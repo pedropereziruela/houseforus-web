@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Política de privacidad de Trotamundi — House for Us</title>
+<meta name="description" content="Qué datos usa Trotamundi, dónde se guardan, a quién se envían y cómo borrarlos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Infant:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Lato:ital,wght@0,300;0,400;0,700;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold: #B8963E;
+    --gold-light: #D4B472;
+    --gold-pale: #F2E8D0;
+    --ink: #1A1A18;
+    --ink-mid: #4A4A46;
+    --ink-light: #7A7A74;
+    --ink-faint: #AEAEA8;
+    --cream: #F8F6F1;
+    --white: #FFFFFF;
+    --border: #E4E0D6;
+    --border-dark: #2C2C28;
+  }
+
+  body {
+    font-family: 'Lato', sans-serif;
+    font-weight: 300;
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.7;
+    font-size: 16px;
+  }
+
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(248, 246, 241, 0.97);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 4rem;
+    height: 72px;
+    display: flex;
+    align-items: center;
+  }
+
+  .nav-logo img { height: 64px; width: auto; display: block; }
+
+  main {
+    background: var(--white);
+    padding: 10rem 4rem 7rem;
+  }
+
+  .container { max-width: 720px; margin: 0 auto; }
+
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .eyebrow-line { width: 24px; height: 1px; background: var(--gold); }
+
+  .eyebrow-text {
+    font-size: 0.68rem;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  h1 {
+    font-family: 'Cormorant Infant', serif;
+    font-size: clamp(2.4rem, 5vw, 3.6rem);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--ink);
+    margin-bottom: 1rem;
+  }
+
+  h1 em { font-style: italic; color: var(--gold); }
+
+  .fecha {
+    font-family: 'Cormorant Infant', serif;
+    font-style: italic;
+    font-size: 1.1rem;
+    color: var(--ink-light);
+    margin-bottom: 2.5rem;
+  }
+
+  .intro {
+    font-family: 'Cormorant Infant', serif;
+    font-style: italic;
+    font-size: 1.2rem;
+    color: var(--ink);
+    line-height: 1.6;
+    padding-left: 1rem;
+    border-left: 2px solid var(--gold);
+    margin-bottom: 1rem;
+  }
+
+  h2 {
+    font-family: 'Cormorant Infant', serif;
+    font-size: 1.9rem;
+    font-weight: 300;
+    line-height: 1.2;
+    color: var(--ink);
+    margin: 3.5rem 0 1.25rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+  }
+
+  p, li {
+    font-size: 0.95rem;
+    color: var(--ink-mid);
+    line-height: 1.9;
+  }
+
+  p + p { margin-top: 1.25rem; }
+
+  ul { list-style: none; }
+
+  li {
+    position: relative;
+    padding-left: 1.5rem;
+  }
+
+  li + li { margin-top: 0.75rem; }
+
+  li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.95em;
+    width: 10px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  strong { font-weight: 400; color: var(--ink); }
+
+  a {
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px solid var(--gold);
+    overflow-wrap: anywhere;
+    transition: color 0.2s;
+  }
+
+  a:hover { color: var(--gold); }
+
+  footer {
+    background: var(--ink);
+    border-top: 1px solid var(--border-dark);
+    padding: 2rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .nav-logo, footer a { border-bottom: none; }
+
+  ul + p { margin-top: 1.5rem; }
+
+  .footer-logo img { height: 64px; width: auto; opacity: 0.85; display: block; }
+
+  .footer-copy { font-size: 0.7rem; letter-spacing: 0.05em; color: var(--ink-faint); }
+
+  @media (max-width: 768px) {
+    nav { padding: 0 1.5rem; }
+    main { padding: 8rem 1.5rem 5rem; }
+    footer { padding: 1.5rem; flex-direction: column; gap: 1rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="/" class="nav-logo">
+    <img src="/logo-light.png" alt="House for Us">
+  </a>
+</nav>
+
+<main>
+  <div class="container">
+    <div class="eyebrow">
+      <span class="eyebrow-line"></span>
+      <span class="eyebrow-text">Trotamundi · App para iPhone y Android</span>
+    </div>
+    <h1>Política de <em>privacidad</em> de Trotamundi</h1>
+    <p class="fecha">Última actualización: 2 de diciembre de 2026</p>
+
+    <p class="intro">Trotamundi es una app de visitas guiadas para grupos de amigos: un guía con inteligencia artificial narra la visita, os lleva de parada en parada y hace preguntas tipo concurso en el móvil de cada uno. Esta página explica qué datos usa, dónde se guardan, a quién se envían y cómo borrarlos.</p>
+
+    <h2>Quién es el responsable</h2>
+    <p>Pedro Pérez Iruela. Contacto: <a href="mailto:info@houseforus.es">info@houseforus.es</a>.</p>
+
+    <h2>Qué datos usa Trotamundi</h2>
+    <ul>
+      <li><strong>Un identificador anónimo.</strong> Al abrir la app se crea uno para tu móvil. No hay registro: no te pedimos correo, teléfono ni contraseña.</li>
+      <li><strong>Tu nombre o apodo</strong>, el que escribes al unirte a una visita. Lo ve tu grupo.</li>
+      <li><strong>Las visitas que prepara el líder:</strong> el lugar, el tiempo disponible, el tema y el tipo de guía que elige, y el guion que prepara la app.</li>
+      <li><strong>El juego:</strong> tus respuestas, tus puntos y quién encontró cada reto.</li>
+      <li><strong>Tu valoración:</strong> al terminar, cada persona puede valorar la visita de 1 a 5 estrellas.</li>
+      <li><strong>Lo que el líder habla con el guía:</strong> el texto de sus preguntas (escritas o dichas en voz alta) y las respuestas del guía, en texto y con su voz.</li>
+      <li><strong>Fotos de ubicación (solo el líder, y solo si quiere):</strong> una foto para comprobar que el grupo está en la parada correcta. Solo se guarda el resultado («estáis en el sitio» o no), nunca la foto.</li>
+      <li><strong>Grabaciones de voz del líder:</strong> se pasan a texto en el momento y no se guardan.</li>
+    </ul>
+    <p>Trotamundi <strong>no</strong> usa tu ubicación, tus contactos ni tus fotos de la galería. No tiene publicidad ni analítica, y no te rastrea entre apps.</p>
+
+    <h2>Para qué se usan</h2>
+    <p>Solo para que la app funcione: preparar la visita, que todo el grupo la siga a la vez, llevar el marcador del juego y que el guía conteste al líder. No se usan para publicidad ni se venden ni se ceden.</p>
+
+    <h2>Dónde se guardan</h2>
+    <p>En los servidores de <strong>Supabase</strong>, el servicio que usa la app como base de datos, en la Unión Europea. Tu nombre, tus respuestas y tu voto solo los ve tu grupo. Las visitas preparadas pueden ofrecerse a otros grupos que vayan al mismo sitio, sin vuestros nombres ni el texto «¿Quiénes vais?».</p>
+
+    <h2>A quién se envían</h2>
+    <p><strong>A Claude, de Anthropic.</strong> Para preparar cada visita, Trotamundi envía a Claude el lugar, el tiempo y el tema que elige el líder; Claude busca información sobre el sitio en internet y escribe el guion. Durante la visita, le envía las preguntas del líder y el punto de la visita en el que estáis y, si se hace, la foto de ubicación para comprobar la parada. Política de Anthropic: <a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener">anthropic.com/legal/privacy</a>.</p>
+    <p><strong>A OpenAI.</strong> Convierte en voz los textos del guía y pasa a texto lo que el líder dice en voz alta. Política de OpenAI: <a href="https://openai.com/policies/privacy-policy" target="_blank" rel="noopener">openai.com/policies/privacy-policy</a>.</p>
+    <p><strong>Nadie más.</strong> Estos servicios solo reciben lo necesario para hacer su parte y no reciben tu nombre.</p>
+
+    <h2>Cuánto tiempo se guardan</h2>
+    <p><strong>Lo que pasa durante una visita, 30 días.</strong> Los nombres, el juego, los votos, la conversación con el guía y sus audios se borran automáticamente a los 30 días.</p>
+    <p><strong>Las visitas preparadas se quedan en la app.</strong> El lugar, el recorrido, las historias y las preguntas se guardan para poder reutilizarlas en otras visitas. No llevan los nombres ni los datos de quienes las hicieron; de los votos solo se guarda la media de estrellas.</p>
+
+    <h2>Si pruebas Trotamundi antes de que salga</h2>
+    <p>En iPhone (TestFlight), Apple comparte con el responsable tu correo de invitación y, si los envías, tus comentarios y los informes de fallos. En Android, el responsable conoce el correo de Google con el que te apuntas a la prueba.</p>
+
+    <h2>Tus derechos y cómo borrarlo todo</h2>
+    <p>Como no hay cuentas, la app no sabe quién eres: para borrar tus datos, escribe a <a href="mailto:info@houseforus.es">info@houseforus.es</a> con el nombre que usaste y el código de la visita (o el lugar y la fecha), y los borraremos sin esperar a los 30 días. Lo mismo para ejercer tus derechos de acceso, rectificación o supresión.</p>
+    <p>Si borras la app, tu móvil pierde su identificador anónimo y ya no puede ver esas visitas.</p>
+
+    <h2>Menores</h2>
+    <p>Trotamundi no está pensada para que la usen menores de 13 años sin un adulto.</p>
+
+    <h2>Cambios</h2>
+    <p>Si esta política cambia, se publicará aquí con la fecha nueva.</p>
+  </div>
+</main>
+
+<footer>
+  <a href="/" class="footer-logo">
+    <img src="/logo-dark.png" alt="House for Us">
+  </a>
+  <span class="footer-copy">&copy; 2026 House for Us.</span>
+</footer>
+
+</body>
+</html>
