@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>GuideforUs</title>
+<meta property="og:title" content="GuideforUs">
+<meta property="og:description" content="Visitas guiadas para grupos de amigos">
+<!--
+  Enlaces que la app GuideforUs comparte por WhatsApp (17 dic 2026).
+  WhatsApp no deja pinchar los enlaces cicerone://, así que la app manda uno de esta página:
+    https://houseforus.es/cicerone/abrir/?amigo=K7MQ2P8X   → pantalla «Amigos» con el código puesto
+    https://houseforus.es/cicerone/abrir/?unirse=K7MQ2P    → «Unirme a una visita» con el código puesto
+  La página abre la app con su enlace propio (cicerone://…) y, si no se abre, enseña el código.
+  «cicerone» es el identificador interno de la app: no cambiarlo.
+-->
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: #F7F6F6; color: #242324; min-height: 100vh;
+    display: flex; align-items: center; justify-content: center; padding: 24px;
+  }
+  @media (prefers-color-scheme: dark) { body { background: #161516; color: #F7F6F6; } .card { background: #242324 !important; } .muted { color: #AEAEAE !important; } }
+  .card { background: #FFFFFF; border-radius: 24px; padding: 32px 24px; max-width: 420px; width: 100%; text-align: center; box-shadow: 0 8px 30px rgba(0,0,0,.06); }
+  .brand { font-weight: 800; letter-spacing: .5px; font-size: 22px; margin-bottom: 20px; }
+  .brand .g { color: #E0307A; } .brand .f { color: #AEAEAE; } .brand .u { color: #5A5859; }
+  h1 { font-size: 22px; line-height: 1.3; margin-bottom: 12px; }
+  .muted { color: #5A5859; font-size: 15px; line-height: 1.5; }
+  .code { font-family: ui-monospace, Menlo, monospace; font-size: 30px; font-weight: 700; letter-spacing: 4px; margin: 18px 0; user-select: all; -webkit-user-select: all; }
+  .btn { display: block; background: #E0307A; color: #fff; text-decoration: none; font-weight: 700; font-size: 17px; padding: 16px; border-radius: 14px; margin: 20px 0 14px; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="brand"><span class="g">GUIDE</span><span class="f">FOR</span><span class="u">US</span></div>
+  <h1 id="title"></h1>
+  <p class="muted" id="body"></p>
+  <div class="code" id="code"></div>
+  <a class="btn" id="open" href="#"></a>
+  <p class="muted" id="noapp"></p>
+</div>
+<script>
+(function () {
+  var T = {
+    es: { friend: 'Te han enviado su código de amigo', join: 'Te invitan a una visita', open: 'Abrir GuideforUs',
+          friendBody: 'Ábrelo en la app GuideforUs para haceros amigos.', joinBody: 'Ábrelo en la app GuideforUs para entrar en el grupo.',
+          noapp: '¿No se abre? Abre GuideforUs y escribe este código a mano.', bad: 'Este enlace no está completo', badBody: 'Pide que te lo vuelvan a enviar.' },
+    en: { friend: 'Someone sent you their friend code', join: "You're invited to a tour", open: 'Open GuideforUs',
+          friendBody: 'Open it in the GuideforUs app to become friends.', joinBody: 'Open it in the GuideforUs app to join the group.',
+          noapp: "Doesn't open? Open GuideforUs and type this code.", bad: 'This link is incomplete', badBody: 'Ask them to send it again.' },
+    fr: { friend: 'On vous a envoyé un code ami', join: 'On vous invite à une visite', open: 'Ouvrir GuideforUs',
+          friendBody: 'Ouvrez-le dans l’app GuideforUs pour devenir amis.', joinBody: 'Ouvrez-le dans l’app GuideforUs pour rejoindre le groupe.',
+          noapp: 'Ça ne s’ouvre pas ? Ouvrez GuideforUs et tapez ce code.', bad: 'Ce lien est incomplet', badBody: 'Demandez qu’on vous le renvoie.' },
+    it: { friend: 'Ti hanno mandato il loro codice amico', join: 'Ti invitano a una visita', open: 'Apri GuideforUs',
+          friendBody: 'Aprilo nell’app GuideforUs per diventare amici.', joinBody: 'Aprilo nell’app GuideforUs per entrare nel gruppo.',
+          noapp: 'Non si apre? Apri GuideforUs e scrivi questo codice.', bad: 'Questo link è incompleto', badBody: 'Chiedi di rimandartelo.' },
+    de: { friend: 'Du hast einen Freundescode bekommen', join: 'Du bist zu einer Tour eingeladen', open: 'GuideforUs öffnen',
+          friendBody: 'Öffne ihn in der GuideforUs-App, um Freunde zu werden.', joinBody: 'Öffne ihn in der GuideforUs-App, um der Gruppe beizutreten.',
+          noapp: 'Öffnet sich nichts? Öffne GuideforUs und gib diesen Code ein.', bad: 'Dieser Link ist unvollständig', badBody: 'Bitte lass ihn dir noch einmal schicken.' }
+  };
+  var lang = (navigator.language || 'es').slice(0, 2).toLowerCase();
+  var t = T[lang] || T.en;
+  document.documentElement.lang = T[lang] ? lang : 'en';
+  var q = new URLSearchParams(location.search);
+  var friend = (q.get('amigo') || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  var join = (q.get('unirse') || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  var $ = function (id) { return document.getElementById(id); };
+  var app = null;
+  if (friend.length === 8) {
+    $('title').textContent = t.friend; $('body').textContent = t.friendBody; $('code').textContent = friend;
+    app = 'cicerone://friends?friend=' + friend;
+  } else if (join.length === 6) {
+    $('title').textContent = t.join; $('body').textContent = t.joinBody; $('code').textContent = join;
+    app = 'cicerone://join?code=' + join;
+  } else {
+    $('title').textContent = t.bad; $('body').textContent = t.badBody;
+    $('open').className = 'hidden'; $('code').className = 'hidden';
+    return;
+  }
+  $('open').textContent = t.open; $('open').href = app; $('noapp').textContent = t.noapp;
+  // Intenta abrir la app sola; si no está instalada, se queda la página con el código.
+  setTimeout(function () { location.href = app; }, 300);
+})();
+</script>
+</body>
+</html>
