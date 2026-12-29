@@ -46,27 +46,29 @@
 <script>
 (function () {
   var T = {
-    es: { building: 'Cicero te cuenta un edificio', buildingBody: 'Son cinco minutos, es gratis y se escucha estando en su ciudad. Ábrelo en la app GuideforUs.', noappBuilding: '¿No se abre? Necesitas tener instalada la app GuideforUs.',
+    es: { building: 'Cicero te cuenta un edificio', sampleBody: 'Son cinco minutos y es gratis. Ábrelo en la app GuideforUs.', buildingBody: 'Son cinco minutos, es gratis y se escucha estando en su ciudad. Ábrelo en la app GuideforUs.', noappBuilding: '¿No se abre? Necesitas tener instalada la app GuideforUs.',
           friend: 'Te han enviado su código de amigo', join: 'Te invitan a una visita', open: 'Abrir GuideforUs',
           friendBody: 'Ábrelo en la app GuideforUs para haceros amigos.', joinBody: 'Ábrelo en la app GuideforUs para entrar en el grupo.',
           noapp: '¿No se abre? Abre GuideforUs y escribe este código a mano.', bad: 'Este enlace no está completo', badBody: 'Pide que te lo vuelvan a enviar.' },
-    en: { building: 'Cicero has a building to tell you about', buildingBody: 'It takes five minutes, it’s free, and you listen while you’re in its city. Open it in the GuideforUs app.', noappBuilding: 'Doesn’t open? You need the GuideforUs app installed.',
+    en: { building: 'Cicero has a building to tell you about', sampleBody: 'It takes five minutes and it’s free. Open it in the GuideforUs app.', buildingBody: 'It takes five minutes, it’s free, and you listen while you’re in its city. Open it in the GuideforUs app.', noappBuilding: 'Doesn’t open? You need the GuideforUs app installed.',
           friend: 'Someone sent you their friend code', join: "You're invited to a tour", open: 'Open GuideforUs',
           friendBody: 'Open it in the GuideforUs app to become friends.', joinBody: 'Open it in the GuideforUs app to join the group.',
           noapp: "Doesn't open? Open GuideforUs and type this code.", bad: 'This link is incomplete', badBody: 'Ask them to send it again.' },
-    fr: { building: 'Cicero vous raconte un bâtiment', buildingBody: 'Cinq minutes, gratuitement, quand vous êtes dans sa ville. Ouvrez-le dans l’app GuideforUs.', noappBuilding: 'Ça ne s’ouvre pas ? Il faut avoir installé l’app GuideforUs.',
+    fr: { building: 'Cicero vous raconte un bâtiment', sampleBody: 'Cinq minutes, et c’est gratuit. Ouvrez-le dans l’app GuideforUs.', buildingBody: 'Cinq minutes, gratuitement, quand vous êtes dans sa ville. Ouvrez-le dans l’app GuideforUs.', noappBuilding: 'Ça ne s’ouvre pas ? Il faut avoir installé l’app GuideforUs.',
           friend: 'On vous a envoyé un code ami', join: 'On vous invite à une visite', open: 'Ouvrir GuideforUs',
           friendBody: 'Ouvrez-le dans l’app GuideforUs pour devenir amis.', joinBody: 'Ouvrez-le dans l’app GuideforUs pour rejoindre le groupe.',
           noapp: 'Ça ne s’ouvre pas ? Ouvrez GuideforUs et tapez ce code.', bad: 'Ce lien est incomplet', badBody: 'Demandez qu’on vous le renvoie.' },
-    it: { building: 'Cicero ti racconta un edificio', buildingBody: 'Sono cinque minuti, è gratis e si ascolta stando nella sua città. Aprilo nell’app GuideforUs.', noappBuilding: 'Non si apre? Devi avere installata l’app GuideforUs.',
+    it: { building: 'Cicero ti racconta un edificio', sampleBody: 'Sono cinque minuti ed è gratis. Aprilo nell’app GuideforUs.', buildingBody: 'Sono cinque minuti, è gratis e si ascolta stando nella sua città. Aprilo nell’app GuideforUs.', noappBuilding: 'Non si apre? Devi avere installata l’app GuideforUs.',
           friend: 'Ti hanno mandato il loro codice amico', join: 'Ti invitano a una visita', open: 'Apri GuideforUs',
           friendBody: 'Aprilo nell’app GuideforUs per diventare amici.', joinBody: 'Aprilo nell’app GuideforUs per entrare nel gruppo.',
           noapp: 'Non si apre? Apri GuideforUs e scrivi questo codice.', bad: 'Questo link è incompleto', badBody: 'Chiedi di rimandartelo.' },
-    de: { building: 'Cicero erzählt dir von einem Gebäude', buildingBody: 'Fünf Minuten, kostenlos, solange du in der Stadt des Gebäudes bist. Öffne es in der GuideforUs-App.', noappBuilding: 'Öffnet sich nichts? Du brauchst die GuideforUs-App.',
+    de: { building: 'Cicero erzählt dir von einem Gebäude', sampleBody: 'Fünf Minuten und kostenlos. Öffne es in der GuideforUs-App.', buildingBody: 'Fünf Minuten, kostenlos, solange du in der Stadt des Gebäudes bist. Öffne es in der GuideforUs-App.', noappBuilding: 'Öffnet sich nichts? Du brauchst die GuideforUs-App.',
           friend: 'Du hast einen Freundescode bekommen', join: 'Du bist zu einer Tour eingeladen', open: 'GuideforUs öffnen',
           friendBody: 'Öffne ihn in der GuideforUs-App, um Freunde zu werden.', joinBody: 'Öffne ihn in der GuideforUs-App, um der Gruppe beizutreten.',
           noapp: 'Öffnet sich nichts? Öffne GuideforUs und gib diesen Code ein.', bad: 'Dieser Link ist unvollständig', badBody: 'Bitte lass ihn dir noch einmal schicken.' }
   };
+  // El edificio de muestra se escucha desde cualquier sitio; los demás, en su ciudad.
+  var SAMPLE = 'torres-blancas';
   var lang = (navigator.language || 'es').slice(0, 2).toLowerCase();
   var t = T[lang] || T.en;
   document.documentElement.lang = T[lang] ? lang : 'en';
@@ -83,7 +85,7 @@
     $('title').textContent = t.join; $('body').textContent = t.joinBody; $('code').textContent = join;
     app = 'cicerone://join?code=' + join;
   } else if (building) {
-    $('title').textContent = t.building; $('body').textContent = t.buildingBody; $('code').className = 'hidden';
+    $('title').textContent = t.building; $('body').textContent = building === SAMPLE ? t.sampleBody : t.buildingBody; $('code').className = 'hidden';
     app = 'cicerone://building/' + building;
   } else {
     $('title').textContent = t.bad; $('body').textContent = t.badBody;
