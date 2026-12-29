@@ -12,6 +12,7 @@
   WhatsApp no deja pinchar los enlaces cicerone://, así que la app manda uno de esta página:
     https://houseforus.es/cicerone/abrir/?amigo=K7MQ2P8X   → pantalla «Amigos» con el código puesto
     https://houseforus.es/cicerone/abrir/?unirse=K7MQ2P    → «Unirme a una visita» con el código puesto
+    https://houseforus.es/cicerone/abrir/?edificio=torres-blancas → ese edificio de Cicero, para escucharlo
   La página abre la app con su enlace propio (cicerone://…) y, si no se abre, enseña el código.
   «cicerone» es el identificador interno de la app: no cambiarlo.
 -->
@@ -45,19 +46,24 @@
 <script>
 (function () {
   var T = {
-    es: { friend: 'Te han enviado su código de amigo', join: 'Te invitan a una visita', open: 'Abrir GuideforUs',
+    es: { building: 'Cicero te cuenta un edificio', buildingBody: 'Son cinco minutos y es gratis. Ábrelo en la app GuideforUs.', noappBuilding: '¿No se abre? Necesitas tener instalada la app GuideforUs.',
+          friend: 'Te han enviado su código de amigo', join: 'Te invitan a una visita', open: 'Abrir GuideforUs',
           friendBody: 'Ábrelo en la app GuideforUs para haceros amigos.', joinBody: 'Ábrelo en la app GuideforUs para entrar en el grupo.',
           noapp: '¿No se abre? Abre GuideforUs y escribe este código a mano.', bad: 'Este enlace no está completo', badBody: 'Pide que te lo vuelvan a enviar.' },
-    en: { friend: 'Someone sent you their friend code', join: "You're invited to a tour", open: 'Open GuideforUs',
+    en: { building: 'Cicero has a building to tell you about', buildingBody: 'It takes five minutes and it’s free. Open it in the GuideforUs app.', noappBuilding: 'Doesn’t open? You need the GuideforUs app installed.',
+          friend: 'Someone sent you their friend code', join: "You're invited to a tour", open: 'Open GuideforUs',
           friendBody: 'Open it in the GuideforUs app to become friends.', joinBody: 'Open it in the GuideforUs app to join the group.',
           noapp: "Doesn't open? Open GuideforUs and type this code.", bad: 'This link is incomplete', badBody: 'Ask them to send it again.' },
-    fr: { friend: 'On vous a envoyé un code ami', join: 'On vous invite à une visite', open: 'Ouvrir GuideforUs',
+    fr: { building: 'Cicero vous raconte un bâtiment', buildingBody: 'Cinq minutes, et c’est gratuit. Ouvrez-le dans l’app GuideforUs.', noappBuilding: 'Ça ne s’ouvre pas ? Il faut avoir installé l’app GuideforUs.',
+          friend: 'On vous a envoyé un code ami', join: 'On vous invite à une visite', open: 'Ouvrir GuideforUs',
           friendBody: 'Ouvrez-le dans l’app GuideforUs pour devenir amis.', joinBody: 'Ouvrez-le dans l’app GuideforUs pour rejoindre le groupe.',
           noapp: 'Ça ne s’ouvre pas ? Ouvrez GuideforUs et tapez ce code.', bad: 'Ce lien est incomplet', badBody: 'Demandez qu’on vous le renvoie.' },
-    it: { friend: 'Ti hanno mandato il loro codice amico', join: 'Ti invitano a una visita', open: 'Apri GuideforUs',
+    it: { building: 'Cicero ti racconta un edificio', buildingBody: 'Sono cinque minuti ed è gratis. Aprilo nell’app GuideforUs.', noappBuilding: 'Non si apre? Devi avere installata l’app GuideforUs.',
+          friend: 'Ti hanno mandato il loro codice amico', join: 'Ti invitano a una visita', open: 'Apri GuideforUs',
           friendBody: 'Aprilo nell’app GuideforUs per diventare amici.', joinBody: 'Aprilo nell’app GuideforUs per entrare nel gruppo.',
           noapp: 'Non si apre? Apri GuideforUs e scrivi questo codice.', bad: 'Questo link è incompleto', badBody: 'Chiedi di rimandartelo.' },
-    de: { friend: 'Du hast einen Freundescode bekommen', join: 'Du bist zu einer Tour eingeladen', open: 'GuideforUs öffnen',
+    de: { building: 'Cicero erzählt dir von einem Gebäude', buildingBody: 'Fünf Minuten und kostenlos. Öffne es in der GuideforUs-App.', noappBuilding: 'Öffnet sich nichts? Du brauchst die GuideforUs-App.',
+          friend: 'Du hast einen Freundescode bekommen', join: 'Du bist zu einer Tour eingeladen', open: 'GuideforUs öffnen',
           friendBody: 'Öffne ihn in der GuideforUs-App, um Freunde zu werden.', joinBody: 'Öffne ihn in der GuideforUs-App, um der Gruppe beizutreten.',
           noapp: 'Öffnet sich nichts? Öffne GuideforUs und gib diesen Code ein.', bad: 'Dieser Link ist unvollständig', badBody: 'Bitte lass ihn dir noch einmal schicken.' }
   };
@@ -67,6 +73,7 @@
   var q = new URLSearchParams(location.search);
   var friend = (q.get('amigo') || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
   var join = (q.get('unirse') || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  var building = (q.get('edificio') || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 80);
   var $ = function (id) { return document.getElementById(id); };
   var app = null;
   if (friend.length === 8) {
@@ -75,12 +82,15 @@
   } else if (join.length === 6) {
     $('title').textContent = t.join; $('body').textContent = t.joinBody; $('code').textContent = join;
     app = 'cicerone://join?code=' + join;
+  } else if (building) {
+    $('title').textContent = t.building; $('body').textContent = t.buildingBody; $('code').className = 'hidden';
+    app = 'cicerone://building/' + building;
   } else {
     $('title').textContent = t.bad; $('body').textContent = t.badBody;
     $('open').className = 'hidden'; $('code').className = 'hidden';
     return;
   }
-  $('open').textContent = t.open; $('open').href = app; $('noapp').textContent = t.noapp;
+  $('open').textContent = t.open; $('open').href = app; $('noapp').textContent = building && app.indexOf('building') > 0 ? t.noappBuilding : t.noapp;
   // Intenta abrir la app sola; si no está instalada, se queda la página con el código.
   setTimeout(function () { location.href = app; }, 300);
 })();
